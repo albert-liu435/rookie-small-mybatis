@@ -1,23 +1,24 @@
 package com.rookie.mybatis.session.defaults;
 
 import com.rookie.mybatis.binding.MapperRegistry;
+import com.rookie.mybatis.mapping.MappedStatement;
+import com.rookie.mybatis.session.Configuration;
 import com.rookie.mybatis.session.SqlSession;
 
 /**
  * @Class DefaultSqlSession
- * @Description
+ * @Description 默认SqlSession实现类
  * @Author rookie
- * @Date 2026/3/6 10:33
+ * @Date 2024/4/19 17:49
  * @Version 1.0
  */
 public class DefaultSqlSession implements SqlSession {
 
-    private MapperRegistry mapperRegistry;
+    private Configuration configuration;
 
-    public DefaultSqlSession(MapperRegistry mapperRegistry) {
-        this.mapperRegistry = mapperRegistry;
+    public DefaultSqlSession(Configuration configuration) {
+        this.configuration = configuration;
     }
-
 
     @Override
     public <T> T selectOne(String statement) {
@@ -26,11 +27,20 @@ public class DefaultSqlSession implements SqlSession {
 
     @Override
     public <T> T selectOne(String statement, Object parameter) {
-        return (T) ("你被代理了！" + "方法：" + statement + " 入参：" + parameter);
+        MappedStatement mappedStatement = configuration.getMappedStatement(statement);
+        return (T) ("你被代理了！" + "\n方法：" + statement + "\n入参：" + parameter + "\n待执行SQL：" + mappedStatement.getSql());
     }
 
     @Override
     public <T> T getMapper(Class<T> type) {
-        return mapperRegistry.getMapper(type, this);
+        return configuration.getMapper(type, this);
     }
+
+    @Override
+    public Configuration getConfiguration() {
+        return configuration;
+    }
+
 }
+
+

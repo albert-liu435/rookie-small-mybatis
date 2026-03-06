@@ -1,26 +1,28 @@
 package com.rookie.mybatis.session.defaults;
 
 import com.rookie.mybatis.binding.MapperRegistry;
+import com.rookie.mybatis.session.Configuration;
 import com.rookie.mybatis.session.SqlSession;
 import com.rookie.mybatis.session.SqlSessionFactory;
 
 /**
  * @Class DefaultSqlSessionFactory
- * @Description
+ * @Description 默认的 DefaultSqlSessionFactory
  * @Author rookie
- * @Date 2026/3/6 10:34
+ * @Date 2024/4/19 17:59
  * @Version 1.0
  */
 public class DefaultSqlSessionFactory implements SqlSessionFactory {
 
-    private final MapperRegistry mapperRegistry;
+    private final Configuration configuration;
 
-    public DefaultSqlSessionFactory(MapperRegistry mapperRegistry) {
-        this.mapperRegistry = mapperRegistry;
+    public DefaultSqlSessionFactory(Configuration configuration) {
+        this.configuration = configuration;
     }
 
     @Override
     public SqlSession openSession() {
-        return new DefaultSqlSession(mapperRegistry);
+        return new DefaultSqlSession(configuration);
     }
+
 }
