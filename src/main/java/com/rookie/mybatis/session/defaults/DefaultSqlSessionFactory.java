@@ -1,6 +1,5 @@
 package com.rookie.mybatis.session.defaults;
 
-import com.rookie.mybatis.binding.MapperRegistry;
 import com.rookie.mybatis.executor.Executor;
 import com.rookie.mybatis.mapping.Environment;
 import com.rookie.mybatis.session.Configuration;
